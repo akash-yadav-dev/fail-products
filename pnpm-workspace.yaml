@@ -23,6 +23,13 @@ allowBuilds:
   # script only checks it and may fetch a fallback; keep install scripts denied.
   workerd: false
 
+minimumReleaseAgeExclude:
+  - vite@8.2.4
+  - cross-spawn@7.1.0
+  - terser@5.51.3
+  - cross-spawn@7.1.1
+  - vite@8.2.5
+
 # Security floors for transitive dependencies. Dependabot cannot update a
 # transitive dependency in a pnpm project (dependabot/dependabot-core#13177):
 # its security-update job fails with security_update_not_possible and retries
@@ -35,3 +42,6 @@ allowBuilds:
 overrides:
   "undici@>=7.0.0 <7.29.1": "^7.29.1"
   "esbuild@<=0.24.2": "^0.25.0"
+  terser@>=5.0.0 <5.51.3: ^5.51.3
+  vite@>=8.2.0 <8.2.5: ^8.2.5
+  vite@>=8.2.0 <=8.2.3: ^8.2.4
